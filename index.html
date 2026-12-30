@@ -1,0 +1,719 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SBTET AP - Diploma C23 Results</title>
+
+    <!-- Original project stylesheets -->
+    <link rel="stylesheet" href="./bootstrap.min.css">
+    <link rel="stylesheet" href="./font-awesome.min.css">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./swiper.min.css">
+    <link rel="stylesheet" href="./jquery-ui.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #fff;
+            color: #333;
+        }
+
+        /* HEADER */
+
+        .sbtet-header {
+            background: #000;
+            width: 100%;
+            text-align: center;
+            padding: 8px 15px;
+        }
+
+        .sbtet-header img {
+            display: block;
+            width: 100%;
+            max-width: 1000px;
+            height: auto;
+            margin: auto;
+        }
+
+        /* TOP BAR */
+
+        .top-bar {
+            background: #0865a8;
+            color: white;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+        .top-bar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 12px;
+        }
+
+        /* NAVIGATION */
+
+    .main-navbar {
+    background: #064b80;
+    min-height: 60px;
+    border: none;
+    border-radius: 0;
+    margin: 0;
+    position: relative;
+    z-index: 2;
+}
+
+        .main-navbar .navbar-brand {
+            color: white;
+            font-weight: bold;
+            font-size: 19px;
+            padding-top: 20px;
+        }
+
+        .main-navbar .navbar-nav > li > a {
+            color: white;
+            padding: 20px 17px;
+            font-size: 14px;
+        }
+
+        .main-navbar .navbar-nav > li > a:hover {
+            background: #0878bb;
+            color: white;
+        }
+
+        .navbar-toggle {
+            border-color: white !important;
+        }
+
+        .navbar-toggle .icon-bar {
+            background: white !important;
+        }
+.nav-border {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 5px;
+    background: #e8a52a;
+    clear: both;
+    z-index: 1;
+}
+
+        /* PAGE TITLE */
+
+        .page-banner {
+            background: #064b80;
+            color: white;
+            padding: 30px 0;
+        }
+
+        .page-banner h1 {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 0 0 12px;
+        }
+
+        .breadcrumb-text {
+            font-size: 13px;
+        }
+
+        .breadcrumb-text a {
+            color: white;
+        }
+
+        /* MAIN SECTION */
+
+        .main-section {
+            min-height: 400px;
+            padding: 35px 0;
+        }
+
+        .section-heading {
+            color: #064b80;
+            font-size: 23px;
+            font-weight: bold;
+            border-bottom: 2px solid #e3e3e3;
+            padding-bottom: 13px;
+            margin-bottom: 25px;
+        }
+
+        /* DEMO NOTICE */
+
+        .demo-notice {
+            background: #fff7df;
+            border-left: 4px solid #e4a329;
+            padding: 13px 16px;
+            margin-bottom: 25px;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* FORM */
+
+        .result-form {
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 25px;
+            border-radius: 4px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        .form-control {
+            height: 43px;
+            border: 1px solid #bbb;
+            border-radius: 3px;
+            box-shadow: none;
+            width: 100%;
+        }
+
+        .form-control:focus {
+            border-color: #0865a8;
+            box-shadow: 0 0 5px rgba(8,101,168,0.2);
+        }
+
+        .submit-btn {
+            background: #064b80;
+            border: none;
+            color: white;
+            padding: 12px 38px;
+            font-weight: bold;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #0878bb;
+        }
+
+        /* VIDEO RESULT AREA */
+
+        #videoResult {
+            display: none;
+            margin-top: 35px;
+            padding: 22px;
+            background: #f5f7fa;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+            scroll-margin-top: 20px;
+        }
+
+        #videoResult h2 {
+            font-size: 22px;
+            color: #064b80;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .video-description {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 18px;
+        }
+
+        .video-wrapper {
+            width: 100%;
+            max-width: 760px;
+            margin: auto;
+            background: #000;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .video-wrapper video {
+            display: block;
+            width: 100%;
+            height: auto;
+            outline: none;
+        }
+
+        #videoError {
+            display: none;
+            margin-top: 15px;
+            color: #b42318;
+            font-size: 13px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: #064b80;
+            color: white;
+            padding: 25px 0;
+            margin-top: 25px;
+        }
+
+        .footer p {
+            margin: 7px 0;
+            font-size: 13px;
+        }
+
+        .footer img {
+            width: 150px;
+            max-width: 100%;
+            height: auto;
+            background: white;
+            padding: 3px;
+            border-radius: 3px;
+        }
+
+        .footer a {
+            color: white;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 767px) {
+
+            .sbtet-header {
+                padding: 5px;
+            }
+
+            .page-banner {
+                padding: 23px 12px;
+            }
+
+            .page-banner h1 {
+                font-size: 23px;
+            }
+
+            .main-section {
+                padding: 22px 10px;
+            }
+
+            .result-form {
+                padding: 17px;
+            }
+
+            .main-navbar .navbar-nav > li > a {
+                padding: 12px 15px;
+            }
+
+            .footer {
+                text-align: center;
+            }
+
+            #videoResult {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- STATE BOARD HEADER -->
+
+    <header class="sbtet-header">
+        <img
+            src="./logo_new.png"
+            alt="State Board of Technical Education and Training">
+    </header>
+
+
+    <!-- TOP BAR -->
+
+    <div class="top-bar">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-sm-6">
+                    Diploma Results Portal
+                </div>
+
+                <div class="col-sm-6 text-right">
+                    <a href="#main-content">Skip to Main Content</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar main-navbar">
+
+        <div class="container">
+
+            <div class="navbar-header">
+
+                <button
+                    type="button"
+                    class="navbar-toggle collapsed"
+                    data-toggle="collapse"
+                    data-target="#mainNavigation"
+                    aria-expanded="false">
+
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+
+                </button>
+
+                <a class="navbar-brand" href="#">
+                    Diploma Results
+                </a>
+
+            </div>
+
+
+            <div class="collapse navbar-collapse"
+                 id="mainNavigation">
+
+                <ul class="nav navbar-nav navbar-right">
+
+                    <li>
+                        <a href="#">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="#main-content">Diploma Results</a>
+                    </li>
+
+                    <li>
+                        <a href="#footer">Contact</a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="https://sbtet.ap.gov.in/APSBTET/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Official SBTET Website
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <div class="nav-border"></div>
+
+
+    <!-- PAGE TITLE -->
+
+    <section class="page-banner">
+
+        <div class="container">
+
+            <h1>Diploma C23 Results</h1>
+
+            <div class="breadcrumb-text">
+                <a href="#">Home</a>
+                &nbsp; / &nbsp;
+                Diploma Results
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main id="main-content">
+
+        <section class="main-section">
+
+            <div class="container">
+
+                <h2 class="section-heading">
+                    <u>Diploma Result</u>
+                </h2>
+
+
+                <!-- DEMONSTRATION NOTICE -->
+
+                
+
+                <!-- RESULT FORM -->
+
+                <form id="resultForm"
+                      class="result-form"
+                      autocomplete="off">
+
+                    <div class="row">
+
+                        <!-- DEMO PIN -->
+
+                        <div class="col-md-4">
+
+                            <div class="form-group">
+
+                                <label for="demoPin">
+                                    Demo PIN:
+                                    <span style="color:red">*</span>
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="demoPin"
+                                    name="demoPin"
+                                    class="form-control"
+                                    placeholder="Enter demo PIN"
+                                    maxlength="20"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- MONTH YEAR -->
+
+                        <div class="col-md-4">
+
+                            <div class="form-group">
+
+                                <label for="monthYear">
+                                    Month Year:
+                                    <span style="color:red">*</span>
+                                </label>
+
+                                <select
+                                    id="monthYear"
+                                    name="monthYear"
+                                    class="form-control"
+                                    required>
+
+                                    <option value="">
+                                        --Select Month Year--
+                                    </option>
+
+                                    <option value="ON25">ON25</option>
+                                    <option value="MA26">MA26</option>
+                                    <option value="MA26A">MA26A</option>
+                                    <option value="JUN26">JUN26</option>
+                                    <option value="AUG26">AUG26</option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SEMESTER -->
+
+                        <div class="col-md-4">
+
+                            <div class="form-group">
+
+                                <label for="semester">
+                                    Enter Semester:
+                                    <span style="color:red">*</span>
+                                </label>
+
+                                <select
+                                    id="semester"
+                                    name="semester"
+                                    class="form-control"
+                                    required>
+
+                                    <option value="">
+                                        --Select Semester--
+                                    </option>
+
+                                    <option value="1YR">1YEAR</option>
+                                    <option value="2SEM">2SEM</option>
+                                    <option value="3SEM">3SEM</option>
+                                    <option value="4SEM">4SEM</option>
+                                    <option value="5SEM">5SEM</option>
+                                    <option value="6SEM">6SEM</option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUBMIT BUTTON -->
+
+                    <div class="text-center">
+
+                        <button
+                            type="submit"
+                            class="submit-btn">
+
+                            SUBMIT
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+                <!-- VIDEO APPEARS HERE AFTER SUBMISSION -->
+
+                <section id="videoResult"
+                         aria-live="polite">
+
+                    <h2>Demonstration Video</h2>
+
+                    <p class="video-description">
+                        This video is displayed as part of the
+                        website demonstration.
+                    </p>
+
+                    <div class="video-wrapper">
+
+                        <video
+                            id="resultVideo"
+                            playsinline
+                            preload="auto"
+                            disablepictureinpicture
+                            controlslist="nodownload noplaybackrate noremoteplayback">
+
+                            <source
+                                src="./myvideo.mp4"
+                                type="video/mp4">
+
+                            Your browser does not support HTML video.
+
+                        </video>
+
+                    </div>
+
+                    <p id="videoError">
+                        The video could not be played.
+                        Please check the video file.
+                    </p>
+
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer" id="footer">
+
+        <div class="container">
+
+            <div class="row">
+
+                <div class="col-sm-6">
+
+                    <p>
+                        Unofficial SBTET Educational Project
+                    </p>
+
+                    <p>
+                        Diploma C23 Results Demonstration
+                    </p>
+
+                    <p>
+                        This website is not an official SBTET portal.
+                    </p>
+
+                </div>
+
+
+                <div class="col-sm-6 text-right">
+
+                    <img
+                        src="./logo-3.png"
+                        alt="APTOnline logo">
+
+                    <p>
+                        APTOnline logo used for project demonstration.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="./jquery.min.js"></script>
+    <script src="./bootstrap.min.js"></script>
+
+    <script>
+
+        // Get form and video elements
+
+        const resultForm =
+            document.getElementById("resultForm");
+
+        const videoResult =
+            document.getElementById("videoResult");
+
+        const resultVideo =
+            document.getElementById("resultVideo");
+
+        const videoError =
+            document.getElementById("videoError");
+
+
+resultForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    videoResult.style.display = "block";
+    videoError.style.display = "none";
+
+    resultVideo.pause();
+    resultVideo.currentTime = 0;
+
+    videoResult.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    try {
+        await resultVideo.play();
+    } catch (error) {
+        videoError.textContent =
+            "Please tap the video to start playback with sound.";
+        videoError.style.display = "block";
+    }
+});
+
+        // Show an error if the video file cannot load
+
+        resultVideo.addEventListener("error", function() {
+
+            videoError.style.display = "block";
+
+        });
+
+    </script>
+
+</body>
+</html>
